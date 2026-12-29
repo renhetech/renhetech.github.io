@@ -69,7 +69,11 @@ export const COMPANY = {
   workEmail: 'jiangwangjun@renhe123.cn',
   githubUrl: 'https://github.com/renhetech',
   githubHandle: 'github.com/renhetech',
+  canonicalUrl: 'https://renhe123.cn',
   reservedDomain: 'renhe123.cn',
+  icpFiledDomain: 'rh888.cn',
+  aliasDomains: ['rh88.cn'],
+  icpNumber: '',
   locationShort: {
     zh: '浙江 · 东阳',
     en: 'Dongyang, CN',
