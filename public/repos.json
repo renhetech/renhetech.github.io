@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-29T12:32:49.084Z",
+  "updatedAt": "2026-12-29T16:40:32.660Z",
   "source": "github-actions-snapshot",
   "repos": [
+    {
+      "id": 1516783437,
+      "name": "brand-gallery",
+      "description": "RenheTech official brand mark assets and promoted logo gallery (pure SVG)",
+      "htmlUrl": "https://github.com/renhetech/brand-gallery",
+      "homepage": null,
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": null,
+      "pushedAt": "2026-12-29T15:24:56Z"
+    },
     {
       "id": 1516588231,
       "name": "release-notes-kit",
@@ -96,25 +110,6 @@
       "openIssues": 0,
       "license": null,
       "pushedAt": "2026-12-29T12:31:19Z"
-    },
-    {
-      "id": 1516586899,
-      "name": "renhe-desk",
-      "description": "Lightweight cross-platform desktop utility built for instant startup, local-first storage, and zero background bloat.",
-      "htmlUrl": "https://github.com/renhetech/renhe-desk",
-      "homepage": null,
-      "language": null,
-      "topics": [
-        "cross-platform",
-        "desktop",
-        "local-first",
-        "performance"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T12:31:06Z"
     }
   ]
 }
