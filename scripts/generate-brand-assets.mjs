@@ -1,6 +1,6 @@
 /**
  * Reproducible pure-code brand asset generator for 东阳韧核科技有限公司 (RenheTech).
- * Winning Mark: 06 三向合榫 (Tri-Lock Joinery)
+ * Final Official Mark: M5 纵列翼片 (Vertical Fin Array) — Light Primary (浅底主色)
  * Palette: 燕麦与焦糖 (Oat Linen & Burnt Caramel) — matches src/index.css
  *
  * Usage: node scripts/generate-brand-assets.mjs
@@ -28,15 +28,26 @@ export const PALETTE = {
 };
 
 /**
- * Pure geometric definition of the official RenheTech Brand Mark (06 三向合榫).
- * Three identical 120° rotational joinery beams (48×11, rx=5.5) embracing a central r=11 core.
+ * Pure geometric definition of the official RenheTech Brand Mark (M5 纵列翼片).
+ * Five precision vertical machined fins intersected by a horizontal burnt-caramel datum bar.
+ * Note: uses explicit upper/lower split rectangles so transparent exports need zero background fill!
  */
 export function markInnerSvg({ primary, core }) {
   return [
-    `<rect x="40" y="34" width="48" height="11" rx="5.5" fill="${primary}"/>`,
-    `<rect x="40" y="34" width="48" height="11" rx="5.5" transform="rotate(120 64 64)" fill="${primary}"/>`,
-    `<rect x="40" y="34" width="48" height="11" rx="5.5" transform="rotate(240 64 64)" fill="${primary}"/>`,
-    `<circle cx="64" cy="64" r="11" fill="${core}"/>`,
+    // Upper fins (above datum gap y=58.5)
+    `<rect x="24" y="46" width="11" height="12.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="41" y="30" width="11" height="28.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="58.5" y="22" width="11" height="36.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="76" y="30" width="11" height="28.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="93" y="46" width="11" height="12.5" rx="2.5" fill="${primary}"/>`,
+    // Horizontal caramel datum slice
+    `<rect x="24" y="60.5" width="80" height="7" rx="2" fill="${core}"/>`,
+    // Lower fins (below datum gap y=69.5)
+    `<rect x="24" y="69.5" width="11" height="22.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="41" y="69.5" width="11" height="28.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="58.5" y="69.5" width="11" height="36.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="76" y="69.5" width="11" height="28.5" rx="2.5" fill="${primary}"/>`,
+    `<rect x="93" y="69.5" width="11" height="22.5" rx="2.5" fill="${primary}"/>`,
   ].join('\n  ');
 }
 
@@ -46,7 +57,7 @@ export function buildMarkSvg({
   primary,
   core,
   borderRadius = 0,
-  title = 'RenheTech Brand Mark — Tri-Lock Joinery',
+  title = 'RenheTech Brand Mark — Vertical Fin Array',
 }) {
   const bgNode = bg
     ? `  <rect width="128" height="128"${borderRadius > 0 ? ` rx="${borderRadius}"` : ''} fill="${bg}"/>\n`
@@ -63,11 +74,12 @@ function buildHorizontalLockup({
   height = 180,
   bg = null,
   markBg,
+  markStroke = null,
   markPrimary,
   markCore,
   textPrimary,
   textSub,
-  mode = 'bilingual', // 'zh' | 'en' | 'bilingual' | 'legal'
+  mode = 'bilingual',
 }) {
   const fontZh = "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
   const fontEn = "'Inter', system-ui, -apple-system, sans-serif";
@@ -77,6 +89,7 @@ function buildHorizontalLockup({
   const iconSize = 104;
   const iconY = Math.round((height - iconSize) / 2);
   const textX = iconX + iconSize + 34;
+  const strokeAttr = markStroke ? ` stroke="${markStroke}" stroke-width="2"` : '';
 
   let textSvg = '';
   if (mode === 'bilingual') {
@@ -99,7 +112,7 @@ function buildHorizontalLockup({
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none">`,
     bgNode +
       `  <g transform="translate(${iconX} ${iconY}) scale(${iconSize / 128})">\n` +
-      `    <rect width="128" height="128" rx="24" fill="${markBg}"/>\n` +
+      `    <rect width="128" height="128" rx="24" fill="${markBg}"${strokeAttr}/>\n` +
       `    ${markInnerSvg({ primary: markPrimary, core: markCore }).replaceAll('\n  ', '\n    ')}\n` +
       `  </g>`,
     textSvg,
@@ -107,15 +120,16 @@ function buildHorizontalLockup({
   ].join('\n');
 }
 
-function buildStackedLockup({ bg = null, markBg, markPrimary, markCore, textPrimary, textSub }) {
+function buildStackedLockup({ bg = null, markBg, markStroke = null, markPrimary, markCore, textPrimary, textSub }) {
   const fontZh = "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
   const fontMono = "Consolas, 'JetBrains Mono', 'Segoe UI', monospace";
   const bgNode = bg ? `  <rect width="420" height="420" fill="${bg}"/>\n` : '';
+  const strokeAttr = markStroke ? ` stroke="${markStroke}" stroke-width="2"` : '';
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" fill="none">`,
     bgNode +
       `  <g transform="translate(130 62) scale(${160 / 128})">\n` +
-      `    <rect width="128" height="128" rx="24" fill="${markBg}"/>\n` +
+      `    <rect width="128" height="128" rx="24" fill="${markBg}"${strokeAttr}/>\n` +
       `    ${markInnerSvg({ primary: markPrimary, core: markCore }).replaceAll('\n  ', '\n    ')}\n` +
       `  </g>`,
     `  <text x="210" y="286" text-anchor="middle" fill="${textPrimary}" font-family="${fontZh}" font-size="42" font-weight="700" letter-spacing="2">韧核科技</text>`,
@@ -132,23 +146,23 @@ function buildSocialPreviewSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(237,231,223,0.05)" stroke-width="1"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(84,68,52,0.06)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1280" height="640" fill="${PALETTE.charcoalDark}"/>
+  <rect width="1280" height="640" fill="${PALETTE.oat}"/>
   <rect width="1280" height="640" fill="url(#grid)"/>
-  <rect x="44" y="44" width="1192" height="552" stroke="#3b352f" stroke-width="1.5"/>
-  <rect x="44" y="44" width="1192" height="4" fill="${PALETTE.caramelLight}"/>
+  <rect x="44" y="44" width="1192" height="552" stroke="${PALETTE.border}" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1192" height="4" fill="${PALETTE.caramel}"/>
 
   <g transform="translate(116 178) scale(${260 / 128})">
-    <rect width="128" height="128" rx="22" fill="${PALETTE.charcoal}" stroke="#514941" stroke-width="1.2"/>
-    ${markInnerSvg({ primary: PALETTE.ivory, core: PALETTE.caramelLight }).replaceAll('\n  ', '\n    ')}
+    <rect width="128" height="128" rx="22" fill="${PALETTE.ivory}" stroke="${PALETTE.border}" stroke-width="1.5"/>
+    ${markInnerSvg({ primary: PALETTE.charcoal, core: PALETTE.caramel }).replaceAll('\n  ', '\n    ')}
   </g>
 
-  <text x="440" y="250" fill="${PALETTE.caramelLight}" font-family="${fontMono}" font-size="18" font-weight="600" letter-spacing="4">GITHUB.COM/RENHETECH</text>
-  <text x="440" y="330" fill="${PALETTE.ivory}" font-family="${fontZh}" font-size="68" font-weight="700" letter-spacing="2">韧核科技</text>
-  <text x="440" y="388" fill="#bcb2a5" font-family="${fontEn}" font-size="24" font-weight="500" letter-spacing="0.4">Dongyang Renhe Technology Co., Ltd.</text>
-  <text x="440" y="444" fill="${PALETTE.mutedDark}" font-family="${fontZh}" font-size="22" font-weight="400" letter-spacing="0.8">务实 · 克制 · 高性能 · 可信赖的软件交付</text>
+  <text x="440" y="250" fill="${PALETTE.caramel}" font-family="${fontMono}" font-size="18" font-weight="600" letter-spacing="4">GITHUB.COM/RENHETECH</text>
+  <text x="440" y="330" fill="${PALETTE.charcoal}" font-family="${fontZh}" font-size="68" font-weight="700" letter-spacing="2">韧核科技</text>
+  <text x="440" y="388" fill="#564d44" font-family="${fontEn}" font-size="24" font-weight="500" letter-spacing="0.4">Dongyang Renhe Technology Co., Ltd.</text>
+  <text x="440" y="444" fill="${PALETTE.muted}" font-family="${fontZh}" font-size="22" font-weight="400" letter-spacing="0.8">务实 · 克制 · 高性能 · 可信赖的软件交付</text>
 </svg>`;
 }
 
@@ -157,11 +171,11 @@ async function main() {
   await fs.mkdir(PUBLIC_DIR, { recursive: true });
 
   const outputs = new Map([
-    // Square & rounded marks
-    ['mark-dark-square.svg', buildMarkSvg({ size: 512, bg: PALETTE.charcoal, primary: PALETTE.ivory, core: PALETTE.caramelLight, borderRadius: 0 })],
-    ['mark-dark-rounded.svg', buildMarkSvg({ size: 512, bg: PALETTE.charcoal, primary: PALETTE.ivory, core: PALETTE.caramelLight, borderRadius: 24 })],
+    // Square & rounded marks — Light Primary is now the canonical official look!
     ['mark-light-square.svg', buildMarkSvg({ size: 512, bg: PALETTE.oat, primary: PALETTE.charcoal, core: PALETTE.caramel, borderRadius: 0 })],
     ['mark-light-rounded.svg', buildMarkSvg({ size: 512, bg: PALETTE.oat, primary: PALETTE.charcoal, core: PALETTE.caramel, borderRadius: 24 })],
+    ['mark-dark-square.svg', buildMarkSvg({ size: 512, bg: PALETTE.charcoal, primary: PALETTE.ivory, core: PALETTE.caramelLight, borderRadius: 0 })],
+    ['mark-dark-rounded.svg', buildMarkSvg({ size: 512, bg: PALETTE.charcoal, primary: PALETTE.ivory, core: PALETTE.caramelLight, borderRadius: 24 })],
     ['mark-caramel-square.svg', buildMarkSvg({ size: 512, bg: PALETTE.caramel, primary: PALETTE.ivory, core: PALETTE.charcoal, borderRadius: 0 })],
     ['mark-transparent-dark.svg', buildMarkSvg({ size: 512, bg: null, primary: PALETTE.charcoal, core: PALETTE.caramel })],
     ['mark-transparent-light.svg', buildMarkSvg({ size: 512, bg: null, primary: PALETTE.ivory, core: PALETTE.caramelLight })],
@@ -169,18 +183,18 @@ async function main() {
     ['mark-mono-white.svg', buildMarkSvg({ size: 512, bg: null, primary: '#fdfcfa', core: '#fdfcfa' })],
 
     // Horizontal lockups
-    ['lockup-horizontal-bilingual-light.svg', buildHorizontalLockup({ width: 560, height: 176, bg: PALETTE.oat, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'bilingual' })],
-    ['lockup-horizontal-bilingual-dark.svg', buildHorizontalLockup({ width: 560, height: 176, bg: PALETTE.charcoalDark, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.ivory, textSub: PALETTE.mutedDark, mode: 'bilingual' })],
-    ['lockup-horizontal-bilingual-transparent.svg', buildHorizontalLockup({ width: 560, height: 176, bg: null, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'bilingual' })],
-    ['lockup-horizontal-zh-light.svg', buildHorizontalLockup({ width: 490, height: 176, bg: PALETTE.oat, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'zh' })],
-    ['lockup-horizontal-en-light.svg', buildHorizontalLockup({ width: 590, height: 176, bg: PALETTE.oat, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'en' })],
-    ['lockup-horizontal-legal-light.svg', buildHorizontalLockup({ width: 700, height: 176, bg: PALETTE.oat, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'legal' })],
+    ['lockup-horizontal-bilingual-light.svg', buildHorizontalLockup({ width: 560, height: 176, bg: PALETTE.oat, markBg: PALETTE.ivory, markStroke: PALETTE.border, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'bilingual' })],
+    ['lockup-horizontal-bilingual-dark.svg', buildHorizontalLockup({ width: 560, height: 176, bg: PALETTE.charcoalDark, markBg: PALETTE.oat, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.ivory, textSub: PALETTE.mutedDark, mode: 'bilingual' })],
+    ['lockup-horizontal-bilingual-transparent.svg', buildHorizontalLockup({ width: 560, height: 176, bg: null, markBg: PALETTE.oat, markStroke: PALETTE.border, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'bilingual' })],
+    ['lockup-horizontal-zh-light.svg', buildHorizontalLockup({ width: 490, height: 176, bg: PALETTE.oat, markBg: PALETTE.ivory, markStroke: PALETTE.border, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'zh' })],
+    ['lockup-horizontal-en-light.svg', buildHorizontalLockup({ width: 590, height: 176, bg: PALETTE.oat, markBg: PALETTE.ivory, markStroke: PALETTE.border, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'en' })],
+    ['lockup-horizontal-legal-light.svg', buildHorizontalLockup({ width: 700, height: 176, bg: PALETTE.oat, markBg: PALETTE.ivory, markStroke: PALETTE.border, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted, mode: 'legal' })],
 
     // Stacked lockups
-    ['lockup-stacked-light.svg', buildStackedLockup({ bg: PALETTE.oat, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted })],
-    ['lockup-stacked-dark.svg', buildStackedLockup({ bg: PALETTE.charcoalDark, markBg: PALETTE.charcoal, markPrimary: PALETTE.ivory, markCore: PALETTE.caramelLight, textPrimary: PALETTE.ivory, textSub: PALETTE.mutedDark })],
+    ['lockup-stacked-light.svg', buildStackedLockup({ bg: PALETTE.oat, markBg: PALETTE.ivory, markStroke: PALETTE.border, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.charcoal, textSub: PALETTE.muted })],
+    ['lockup-stacked-dark.svg', buildStackedLockup({ bg: PALETTE.charcoalDark, markBg: PALETTE.oat, markPrimary: PALETTE.charcoal, markCore: PALETTE.caramel, textPrimary: PALETTE.ivory, textSub: PALETTE.mutedDark })],
 
-    // Social preview banner
+    // Social preview banner (light oat primary)
     ['social-preview-1280x640.svg', buildSocialPreviewSvg()],
   ]);
 
@@ -188,17 +202,17 @@ async function main() {
     await fs.writeFile(path.join(SVG_DIR, filename), content, 'utf8');
   }
 
-  // Sync public/favicon.svg (rounded dark squircle mark, crisp at 16px)
+  // Sync public/favicon.svg (compact rounded oat squircle mark for browser tab)
   const faviconSvg = buildMarkSvg({
     size: 64,
-    bg: PALETTE.charcoal,
-    primary: PALETTE.ivory,
-    core: PALETTE.caramelLight,
+    bg: PALETTE.oat,
+    primary: PALETTE.charcoal,
+    core: PALETTE.caramel,
     borderRadius: 24,
   });
   await fs.writeFile(path.join(PUBLIC_DIR, 'favicon.svg'), faviconSvg, 'utf8');
 
-  console.log(`Generated ${outputs.size} SVGs in brand/svg/ and synced public/favicon.svg.`);
+  console.log(`Generated ${outputs.size} M5 SVGs in brand/svg/ and synced public/favicon.svg.`);
 }
 
 main().catch((err) => {
