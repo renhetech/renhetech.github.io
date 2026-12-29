@@ -1,0 +1,24 @@
+# Sensitive corporate verification source file (NEVER commit to public repo)
+东阳韧核科技有限公司-邓白氏企业信息.md
+*邓白氏*.md
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS junk
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

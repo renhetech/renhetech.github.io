@@ -1,0 +1,90 @@
+{
+  "updatedAt": "2026-12-29T12:00:00.000Z",
+  "source": "preview-snapshot",
+  "repos": [
+    {
+      "id": 1001,
+      "name": "renhe-desk",
+      "description": "Lightweight cross-platform desktop utility built for instant startup, local-first storage, and zero background bloat.",
+      "htmlUrl": "https://github.com/renhetech",
+      "homepage": "https://github.com/renhetech",
+      "language": "Rust",
+      "topics": ["desktop", "local-first", "performance"],
+      "stars": 42,
+      "forks": 6,
+      "openIssues": 2,
+      "license": "MIT",
+      "pushedAt": "2026-12-28T09:12:00Z"
+    },
+    {
+      "id": 1002,
+      "name": "renhe-cli",
+      "description": "Composable command-line toolkit for project diagnostics, structured validation, and reproducible release workflows.",
+      "htmlUrl": "https://github.com/renhetech",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": ["cli", "tooling", "automation"],
+      "stars": 28,
+      "forks": 4,
+      "openIssues": 1,
+      "license": "Apache-2.0",
+      "pushedAt": "2026-12-26T16:40:00Z"
+    },
+    {
+      "id": 1003,
+      "name": "edge-starter",
+      "description": "Minimal static-first web portal template optimized for dual GitHub Pages and Cloudflare Pages delivery.",
+      "htmlUrl": "https://github.com/renhetech",
+      "homepage": "https://renhetech.github.io",
+      "language": "TypeScript",
+      "topics": ["web", "cloudflare-pages", "template"],
+      "stars": 19,
+      "forks": 3,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-24T04:15:00Z"
+    },
+    {
+      "id": 1004,
+      "name": "swift-note-core",
+      "description": "Compact offline Markdown engine and incremental search index written for native macOS and iOS apps.",
+      "htmlUrl": "https://github.com/renhetech",
+      "homepage": null,
+      "language": "Swift",
+      "topics": ["swift", "markdown", "search"],
+      "stars": 15,
+      "forks": 2,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-21T11:22:00Z"
+    },
+    {
+      "id": 1005,
+      "name": "env-doctor",
+      "description": "Zero-dependency developer environment checker reporting runtime versions, PATH conflicts, and proxy misconfigurations.",
+      "htmlUrl": "https://github.com/renhetech",
+      "homepage": null,
+      "language": "Go",
+      "topics": ["diagnostics", "dev-env", "go"],
+      "stars": 11,
+      "forks": 1,
+      "openIssues": 1,
+      "license": "MIT",
+      "pushedAt": "2026-12-18T08:05:00Z"
+    },
+    {
+      "id": 1006,
+      "name": "release-notes-kit",
+      "description": "Tiny script and GitHub Action helper that turns conventional commits into crisp bilingual release notes.",
+      "htmlUrl": "https://github.com/renhetech",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": ["github-actions", "changelog", "i18n"],
+      "stars": 8,
+      "forks": 1,
+      "openIssues": 0,
+      "license": "ISC",
+      "pushedAt": "2026-12-14T13:50:00Z"
+    }
+  ]
+}

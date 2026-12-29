@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* =====================================================================
+ * Finalized Palette: 燕麦与焦糖 (Oat Linen & Burnt Caramel)
+ * Warm oat & caramel accents for daytime; calm umber-charcoal for dark mode.
+ * ===================================================================== */
+:root {
+  color-scheme: light;
+  --bg-page: #f3efe9;
+  --bg-surface: #fdfcfa;
+  --bg-subtle: #e9e3da;
+  --bg-header: rgba(243, 239, 233, 0.92);
+  --bg-footer: #e8e1d7;
+  --border-line: #dbd2c6;
+  --border-strong: #c4b8a8;
+  --text-primary: #26221e;
+  --text-secondary: #564d44;
+  --text-muted: #817669;
+  --accent: #b85d19;
+  --accent-hover: #9c4d12;
+  --accent-soft: rgba(184, 93, 25, 0.09);
+  --accent-border: rgba(184, 93, 25, 0.28);
+  --btn-dark-bg: #26221e;
+  --btn-dark-hover: #3d3630;
+  --btn-dark-fg: #fdfcfa;
+  --grid-line: rgba(84, 68, 52, 0.055);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg-page: #1c1a18;
+  --bg-surface: #25221f;
+  --bg-subtle: #2f2b27;
+  --bg-header: rgba(28, 26, 24, 0.92);
+  --bg-footer: #171513;
+  --border-line: #3b352f;
+  --border-strong: #514941;
+  --text-primary: #ede7df;
+  --text-secondary: #bcb2a5;
+  --text-muted: #8e8477;
+  --accent: #d98a4e;
+  --accent-hover: #e49f6a;
+  --accent-soft: rgba(217, 138, 78, 0.13);
+  --accent-border: rgba(217, 138, 78, 0.32);
+  --btn-dark-bg: #d98a4e;
+  --btn-dark-hover: #e49f6a;
+  --btn-dark-fg: #1c1a18;
+  --grid-line: rgba(237, 231, 223, 0.042);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
