@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="176" viewBox="0 0 490 176" fill="none">
+  <rect width="490" height="176" fill="#f3efe9"/>
+  <g transform="translate(56 36) scale(0.8125)">
+    <rect width="128" height="128" rx="24" fill="#26221e"/>
+    <rect x="40" y="34" width="48" height="11" rx="5.5" fill="#fdfcfa"/>
+    <rect x="40" y="34" width="48" height="11" rx="5.5" transform="rotate(120 64 64)" fill="#fdfcfa"/>
+    <rect x="40" y="34" width="48" height="11" rx="5.5" transform="rotate(240 64 64)" fill="#fdfcfa"/>
+    <circle cx="64" cy="64" r="11" fill="#d98a4e"/>
+  </g>
+  <text x="194" y="107" fill="#26221e" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="54" font-weight="700" letter-spacing="2">韧核科技</text>
+</svg>

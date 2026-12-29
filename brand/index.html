@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韧核科技 · 品牌标识与晋级方案展厅（RenheTech Brand Gallery）</title>
+  <meta name="description" content="东阳韧核科技有限公司（RenheTech）纯代码 SVG 品牌标识与 14 款晋级方案在线展厅。当前选用 06 三向合榫作为 GitHub @renhetech 官方头像。" />
+  <link rel="icon" type="image/svg+xml" href="./svg/mark-dark-rounded.svg" />
+  <style>
+    :root {
+      --bg: #f3efe9;
+      --surface: #fdfcfa;
+      --subtle: #e9e3da;
+      --line: #dbd2c6;
+      --line-strong: #c4b8a8;
+      --text: #26221e;
+      --text-2: #564d44;
+      --muted: #817669;
+      --accent: #b85d19;
+      --accent-soft: rgba(184, 93, 25, 0.09);
+      --accent-border: rgba(184, 93, 25, 0.32);
+      --btn-bg: #26221e;
+      --btn-fg: #fdfcfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      background-image:
+        linear-gradient(to right, rgba(84,68,52,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(84,68,52,0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: "JetBrains Mono", Consolas, ui-monospace, monospace; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(243, 239, 233, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 15px; }
+    .brand svg { width: 28px; height: 28px; border-radius: 7px; }
+    .mode-group { display: inline-flex; border: 1px solid var(--line); background: var(--surface); padding: 2px; }
+    .mode-btn {
+      border: 0; background: transparent; color: var(--text-2);
+      padding: 6px 11px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--btn-bg); color: var(--btn-fg); }
+
+    main { padding: 36px 0 72px; }
+    .intro { margin-bottom: 24px; }
+    .intro h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .intro p { margin: 0; font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+    .inspector {
+      border: 1px solid var(--line-strong); background: var(--surface);
+      margin-bottom: 32px; overflow: hidden;
+    }
+    .ins-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--accent-soft);
+    }
+    .ins-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .badge {
+      background: var(--accent); color: #fdfcfa; padding: 2px 7px;
+      font-size: 11px; font-weight: 600;
+    }
+    .badge-soft {
+      border: 1px solid var(--accent-border); background: var(--surface);
+      color: var(--accent); padding: 2px 8px; font-size: 11px; font-weight: 600;
+    }
+    .ins-body { display: grid; grid-template-columns: 1.05fr 1.25fr; }
+    @media (max-width: 820px) { .ins-body { grid-template-columns: 1fr; } }
+    .ins-left {
+      padding: 24px; display: flex; align-items: center; gap: 20px;
+      border-right: 1px solid var(--line);
+    }
+    @media (max-width: 820px) { .ins-left { border-right: 0; border-bottom: 1px solid var(--line); } }
+    .hero-box {
+      width: 128px; height: 128px; flex: 0 0 128px; border-radius: 18px; overflow: hidden;
+      border: 1px solid transparent;
+    }
+    .hero-box.bordered { border-color: var(--line); }
+    .hero-box svg { width: 100%; height: 100%; display: block; }
+    .ins-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; margin: 0 0 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .act-btn {
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+      padding: 6px 12px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .act-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .act-btn.primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+
+    .ins-right { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .proof-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .proof-row { grid-template-columns: 1fr; } }
+    .proof-card {
+      border: 1px solid var(--line); background: var(--bg); padding: 12px 14px;
+      border-radius: 8px; display: flex; align-items: center; gap: 12px;
+    }
+    .circle { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .squircle { width: 46px; height: 46px; border-radius: 11px; overflow: hidden; flex-shrink: 0; }
+    .circle.bordered, .squircle.bordered, .sz-box.bordered, .lock-icon.bordered { border: 1px solid var(--line); }
+    .circle svg, .squircle svg, .sz-box svg, .lock-icon svg { width: 100%; height: 100%; display: block; }
+    .sizes { justify-content: space-between; }
+    .sz-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .sz-box { border-radius: 22%; overflow: hidden; }
+    .lock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .lock-row { grid-template-columns: 1fr; } }
+    .lock-card {
+      border: 1px solid var(--line); background: var(--bg); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .lock-icon { width: 30px; height: 30px; border-radius: 7px; overflow: hidden; flex-shrink: 0; }
+
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin: 28px 0 12px;
+    }
+    .sec-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+    .sec-head span { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .tile {
+      border: 1px solid var(--line); background: var(--surface);
+      padding: 20px 14px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      cursor: pointer; text-align: center; position: relative; transition: border-color 140ms;
+    }
+    .tile:hover { border-color: var(--line-strong); }
+    .tile.active { border-color: var(--accent); background: var(--accent-soft); }
+    .tile-icon { width: 92px; height: 92px; border-radius: 16px; overflow: hidden; }
+    .tile-icon.bordered { border: 1px solid var(--line); }
+    .tile-icon svg { width: 100%; height: 100%; display: block; }
+    .tile-flag {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 10px; font-weight: 600; color: var(--accent);
+      background: var(--surface); border: 1px solid var(--accent-border); padding: 1px 6px;
+    }
+    .tile-name { font-size: 13px; font-weight: 600; }
+    .tile-sub { font-size: 10px; color: var(--muted); }
+
+    .assets-box {
+      margin-top: 36px; border: 1px solid var(--line); background: var(--surface); padding: 20px 24px;
+    }
+    .assets-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px; margin-top: 14px;
+    }
+    .asset-link {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--line); background: var(--bg); padding: 10px 12px;
+      text-decoration: none; color: var(--text); font-size: 12px;
+    }
+    .asset-link:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--line); padding: 24px 0; font-size: 12px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .code-panel {
+      display: none; border-top: 1px solid var(--line); background: #1c1a18; color: #ede7df;
+      padding: 16px 20px; overflow: auto; max-height: 220px; font-size: 11px; line-height: 1.5;
+    }
+    .code-panel.open { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#">
+        <span id="nav-logo"></span>
+        <span>韧核科技 · 品牌标识展厅</span>
+      </a>
+      <div class="mode-group" role="group" aria-label="配色模式">
+        <button class="mode-btn active" data-tone="dark">深底主色</button>
+        <button class="mode-btn" data-tone="light">浅底主色</button>
+        <button class="mode-btn" data-tone="mono">单色结构</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>东阳韧核科技有限公司（RenheTech）Logo 档案</h1>
+      <p>
+        全部图形均为纯代码 SVG（<code class="mono">viewBox="0 0 128 128"</code>），统一采用官网「燕麦与焦糖」色系。
+        当前已选定 <strong>06 三向合榫</strong> 作为 GitHub <code class="mono">@renhetech</code> 官方头像，同时永久保留全部 <strong>14 款晋级方案</strong> 供随时审阅与导出。
+      </p>
+    </div>
+
+    <section class="inspector" aria-label="当前选中方案详情">
+      <div class="ins-head">
+        <div class="ins-title">
+          <span class="badge mono" id="ins-id">06</span>
+          <strong id="ins-name">三向合榫</strong>
+          <span class="mono" style="font-size:12px;color:var(--muted)" id="ins-en">Tri-Lock Joinery</span>
+          <span class="badge-soft" id="ins-badge" style="display:none">当前已选 · GitHub 头像</span>
+        </div>
+        <span class="mono" style="font-size:11px;color:var(--muted)">键盘 ← / → 快速切换</span>
+      </div>
+      <div class="ins-body">
+        <div class="ins-left">
+          <div class="hero-box" id="ins-hero"></div>
+          <div>
+            <p class="ins-desc" id="ins-desc"></p>
+            <div class="actions">
+              <button class="act-btn primary" id="btn-dl-png">下载 1024px PNG</button>
+              <button class="act-btn" id="btn-dl-svg">下载 SVG</button>
+              <button class="act-btn" id="btn-copy">复制 SVG</button>
+              <button class="act-btn" id="btn-code">查看代码</button>
+            </div>
+          </div>
+        </div>
+        <div class="ins-right">
+          <div class="proof-row">
+            <div class="proof-card">
+              <div class="circle" id="ins-circle"></div>
+              <div class="squircle" id="ins-squircle"></div>
+              <div style="font-size:11px">
+                <div style="font-weight:600">@renhetech</div>
+                <div style="color:var(--muted)">圆形 / 圆角头像</div>
+              </div>
+            </div>
+            <div class="proof-card sizes" id="ins-sizes"></div>
+          </div>
+          <div class="lock-row">
+            <div class="lock-card">
+              <div class="lock-icon" id="ins-lock1"></div>
+              <div style="line-height:1.2">
+                <div style="font-size:14px;font-weight:700">韧核科技</div>
+                <div class="mono" style="font-size:9px;letter-spacing:0.14em;color:var(--muted)">RENHETECH</div>
+              </div>
+            </div>
+            <div class="lock-card">
+              <div class="lock-icon" id="ins-lock2"></div>
+              <div style="font-size:13px;font-weight:600">东阳韧核科技有限公司</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <pre class="code-panel" id="code-panel"><code id="code-text"></code></pre>
+    </section>
+
+    <div class="sec-head">
+      <h2>全部 14 款晋级方案（点击任意卡片预览并下载）</h2>
+      <span>可通过方向键 ← / → 切换 · URL 支持 ?variant=06</span>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <section class="assets-box">
+      <div class="sec-head" style="margin-top:0">
+        <h2>当前正式定稿「06 三向合榫」资产直链</h2>
+        <span>矢量源 SVG + 高清 PNG / ICO + 社交预览横幅</span>
+      </div>
+      <div class="assets-grid">
+        <a class="asset-link" href="./png/github-avatar-1024.png" download><span>GitHub 头像 1024px</span><span class="mono">PNG</span></a>
+        <a class="asset-link" href="./png/github-avatar-512.png" download><span>GitHub 头像 512px</span><span class="mono">PNG</span></a>
+        <a class="asset-link" href="./png/favicon.ico" download><span>网站图标多尺寸</span><span class="mono">ICO</span></a>
+        <a class="asset-link" href="./png/apple-touch-icon-180.png" download><span>Apple Touch Icon</span><span class="mono">PNG</span></a>
+        <a class="asset-link" href="./svg/mark-dark-square.svg" download><span>主色方底标识</span><span class="mono">SVG</span></a>
+        <a class="asset-link" href="./svg/mark-transparent-dark.svg" download><span>透明底深色标识</span><span class="mono">SVG</span></a>
+        <a class="asset-link" href="./svg/mark-mono-black.svg" download><span>单色纯黑标识</span><span class="mono">SVG</span></a>
+        <a class="asset-link" href="./svg/mark-mono-white.svg" download><span>单色纯白标识</span><span class="mono">SVG</span></a>
+        <a class="asset-link" href="./png/lockup-horizontal-bilingual-light.png" download><span>横版双语（浅底）</span><span class="mono">PNG</span></a>
+        <a class="asset-link" href="./png/lockup-horizontal-bilingual-dark.png" download><span>横版双语（深底）</span><span class="mono">PNG</span></a>
+        <a class="asset-link" href="./png/lockup-stacked-dark.png" download><span>竖版全称（深底）</span><span class="mono">PNG</span></a>
+        <a class="asset-link" href="./png/social-preview-1280x640.png" download><span>社交预览横幅</span><span class="mono">1280×640</span></a>
+      </div>
+    </section>
+
+    <footer class="wrap" style="padding-left:0;padding-right:0">
+      <span>© 2026 东阳韧核科技有限公司（Dongyang Renhe Technology Co., Ltd.）</span>
+      <span><a href="https://github.com/renhetech" target="_blank" rel="noreferrer">github.com/renhetech</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const PALETTES = {
+      dark:  { id: 'dark',  bg: '#26221e', primary: '#fdfcfa', core: '#d98a4e', bordered: false },
+      light: { id: 'light', bg: '#f3efe9', primary: '#26221e', core: '#b85d19', bordered: true },
+      mono:  { id: 'mono',  bg: '#fdfcfa', primary: '#1c1a18', core: '#1c1a18', bordered: true },
+    };
+
+    const LOGOS = [
+      { id: '06', name: '三向合榫', en: 'Tri-Lock Joinery', selected: true, desc: '当前正式选用为 GitHub @renhetech 官方头像。三根 120° 等距梁柱合围成稳固三角阵，中心圆核收束受力，简洁而有威严。' },
+      { id: 'N5', name: '飞梁斗拱', en: 'Layered DouGong', desc: '东阳木构斗拱多层榫架：飞檐大梁、双阶拱托、承重侧柱与实心底座层层咬合焦糖木芯。' },
+      { id: 'N7', name: '盘长方结', en: 'Square Endless Knot', desc: '简化包豪斯「盘长结 / 鲁班锁」，四角方环与中央领框交错穿插成致密方印。' },
+      { id: 'L1', name: 'RH 连体建筑标', en: 'RH Architectural', desc: '等高 R 与 H 组合，H 的中横梁转化为焦糖核芯连接彼此。' },
+      { id: 'L2', name: 'RHT 三联印记', en: 'RHT Tri-Monogram', desc: '直指 RenHeTech 简称，紧凑三联矩阵配焦糖横桥。' },
+      { id: 'L3', name: 'RH 方印阴刻', en: 'RH Negative Seal', desc: '切角印章负空间阴刻 RH，单色压印自动留空防误读。' },
+      { id: 'L4', name: 'RH 合栏篆印', en: 'RH Rail Crest', desc: '上下横栏框定双列 R | H，兼具印信边界与英文直读。' },
+      { id: 'S2', name: '错层翼片', en: 'Machined Plates', desc: '四片倒角 CNC 精加工板材错位叠合，焦糖切槽贯通。' },
+      { id: 'M1', name: 'RH 共柱连体', en: 'RH Shared Pillar', desc: 'R 与 H 共用中间同一根承重立柱，合为一体不可拆分的品牌连体字标。' },
+      { id: 'M2', name: 'RENHE 矩阵印', en: 'RENHE Grid Stamp', desc: '瑞士国际主义 2×3 方阵印章：REN / HE■（焦糖核块补齐第六格）。' },
+      { id: 'M3', name: 'RHT 屋檐徽标', en: 'RHT Canopy Crest', desc: 'T 的顶梁化作覆盖全局的建筑飞檐，稳稳遮护下方 R 与 H。' },
+      { id: 'M5', name: '纵列翼片', en: 'Vertical Fin Array', desc: '五道精密切割的纵向散热鳍片呈阶梯排布，横向焦糖基准带贯通中轴。' },
+      { id: 'M6', name: '叠檐牌楼', en: 'Tiered Eave Gate', desc: '三阶递进飞檐与对称门墩围出中正门洞，焦糖拱核悬于中央。' },
+      { id: 'M8', name: '层叠护盾', en: 'Layered Chevrons', desc: '三层精密厚重折板呈坚韧压缩结构层层递进，最内峰化作焦糖菱形核尖。' },
+    ];
+
+    function innerSvg(id, p) {
+      switch (id) {
+        case '06': return `<rect x="40" y="34" width="48" height="11" rx="5.5" fill="${p.primary}"/><rect x="40" y="34" width="48" height="11" rx="5.5" transform="rotate(120 64 64)" fill="${p.primary}"/><rect x="40" y="34" width="48" height="11" rx="5.5" transform="rotate(240 64 64)" fill="${p.primary}"/><circle cx="64" cy="64" r="11" fill="${p.core}"/>`;
+        case 'N5': return `<path d="M22 28L26 24H102L106 28V35H22V28Z" fill="${p.primary}"/><rect x="30" y="40" width="16" height="9" rx="1.5" fill="${p.primary}"/><rect x="82" y="40" width="16" height="9" rx="1.5" fill="${p.primary}"/><rect x="51" y="40" width="26" height="9" rx="1.5" fill="${p.core}"/><path d="M28 54H48V76H37V64H28V54Z" fill="${p.primary}"/><path d="M100 54H80V76H91V64H100V54Z" fill="${p.primary}"/><rect x="53" y="54" width="22" height="22" rx="3" fill="${p.core}"/><rect x="26" y="81" width="76" height="9.5" rx="1.5" fill="${p.primary}"/><rect x="34" y="95" width="18" height="9" rx="1.5" fill="${p.primary}"/><rect x="76" y="95" width="18" height="9" rx="1.5" fill="${p.primary}"/><rect x="57" y="95" width="14" height="9" rx="1.5" fill="${p.primary}"/>`;
+        case 'N7': return `<rect x="26" y="26" width="28" height="28" rx="4" fill="none" stroke="${p.primary}" stroke-width="8.5"/><rect x="74" y="26" width="28" height="28" rx="4" fill="none" stroke="${p.primary}" stroke-width="8.5"/><rect x="26" y="74" width="28" height="28" rx="4" fill="none" stroke="${p.primary}" stroke-width="8.5"/><rect x="74" y="74" width="28" height="28" rx="4" fill="none" stroke="${p.primary}" stroke-width="8.5"/><rect x="40" y="40" width="48" height="48" rx="5" fill="${p.bg}"/><rect x="43" y="43" width="42" height="42" rx="4" fill="none" stroke="${p.primary}" stroke-width="8.5"/><rect x="54.5" y="54.5" width="19" height="19" rx="3" fill="${p.core}"/>`;
+        case 'L1': return `<path fill-rule="evenodd" clip-rule="evenodd" d="M22 34H44C53.389 34 61 41.611 61 51C61 59.358 54.968 66.306 47.024 67.736L62 94H48.5L35 68H32V94H20V36C20 34.895 20.895 34 22 34ZM32 45V57H43.5C47.09 57 50 54.09 50 50.5C50 47.462 47.538 45 44.5 45H32Z" fill="${p.primary}"/><rect x="68" y="34" width="12" height="60" rx="2" fill="${p.primary}"/><rect x="96" y="34" width="12" height="60" rx="2" fill="${p.primary}"/><rect x="80" y="57.5" width="16" height="13" rx="1.5" fill="${p.core}"/>`;
+        case 'L2': return `<path fill-rule="evenodd" clip-rule="evenodd" d="M19 40H34.5C40.851 40 46 45.149 46 51.5C46 56.925 42.244 61.473 37.19 62.683L47 88H37.5L28.5 64H27.5V88H19V40ZM27.5 48V56.5H33.5C36.261 56.5 38.5 54.261 38.5 51.5C38.5 49.567 36.933 48 35 48H27.5Z" fill="${p.primary}"/><rect x="52" y="40" width="8.5" height="48" rx="1.5" fill="${p.primary}"/><rect x="69.5" y="40" width="8.5" height="48" rx="1.5" fill="${p.primary}"/><rect x="60.5" y="59.5" width="9" height="9" fill="${p.core}"/><rect x="83" y="40" width="26" height="9.5" rx="1.5" fill="${p.primary}"/><rect x="91.75" y="49.5" width="8.5" height="38.5" rx="1.5" fill="${p.primary}"/>`;
+        case 'L3': { const leg = p.id === 'mono' ? p.bg : p.core; return `<path d="M32 28H96L106 38V90L96 100H32L22 90V38L32 28Z" fill="${p.primary}"/><rect x="31" y="42" width="8.5" height="44" rx="1" fill="${p.bg}"/><path d="M38 42H51C57.627 42 63 47.373 63 54C63 60.627 57.627 66 51 66H38V58H50C52.761 58 55 56.209 55 54C55 51.791 52.761 50 50 50H38V42Z" fill="${p.bg}"/><path d="M46 65H55.5L65 86H55.5L46 65Z" fill="${leg}"/><rect x="70" y="42" width="8.5" height="44" rx="1" fill="${p.bg}"/><rect x="88.5" y="42" width="8.5" height="44" rx="1" fill="${p.bg}"/><rect x="78" y="60" width="11" height="8.5" fill="${p.bg}"/>`; }
+        case 'L4': return `<rect x="24" y="25" width="80" height="8.5" rx="2" fill="${p.primary}"/><rect x="24" y="94.5" width="80" height="8.5" rx="2" fill="${p.primary}"/><path fill-rule="evenodd" clip-rule="evenodd" d="M26 41H45C52.732 41 59 47.268 59 55C59 61.622 54.403 67.172 48.227 68.628L59.5 87H48.5L38 69H35.5V87H26V41ZM35.5 50V60H44C46.761 60 49 57.761 49 55C49 52.239 46.761 50 44 50H35.5Z" fill="${p.primary}"/><rect x="62.5" y="55" width="6" height="18" rx="1.5" fill="${p.core}"/><rect x="72" y="41" width="9.5" height="46" rx="1.5" fill="${p.primary}"/><rect x="92.5" y="41" width="9.5" height="46" rx="1.5" fill="${p.primary}"/><rect x="81.5" y="59.5" width="11" height="9" fill="${p.primary}"/>`;
+        case 'S2': return `<rect x="22" y="27" width="38" height="14" rx="2.5" fill="${p.primary}"/><rect x="66" y="27" width="22" height="14" rx="2.5" fill="${p.primary}"/><rect x="30" y="47" width="26" height="14" rx="2.5" fill="${p.primary}"/><rect x="62" y="47" width="40" height="14" rx="2.5" fill="${p.core}"/><rect x="26" y="67" width="40" height="14" rx="2.5" fill="${p.core}"/><rect x="72" y="67" width="26" height="14" rx="2.5" fill="${p.primary}"/><rect x="40" y="87" width="22" height="14" rx="2.5" fill="${p.primary}"/><rect x="68" y="87" width="38" height="14" rx="2.5" fill="${p.primary}"/>`;
+        case 'M1': return `<rect x="22" y="34" width="12" height="60" rx="2" fill="${p.primary}"/><rect x="58" y="34" width="12" height="60" rx="2" fill="${p.primary}"/><rect x="94" y="34" width="12" height="60" rx="2" fill="${p.primary}"/><rect x="22" y="34" width="48" height="11.5" rx="2" fill="${p.primary}"/><rect x="22" y="58.5" width="48" height="11" rx="2" fill="${p.primary}"/><path d="M37 69.5H50.5L57 94H43.5L37 69.5Z" fill="${p.primary}"/><rect x="70" y="58" width="24" height="12" fill="${p.core}"/>`;
+        case 'M2': return `<path fill-rule="evenodd" clip-rule="evenodd" d="M22 34H37C41.971 34 46 38.029 46 43C46 46.84 43.596 50.12 40.21 51.41L46 60H38.5L33.5 52H29V60H22V34ZM29 40V46.5H36C37.657 46.5 39 45.045 39 43.25C39 41.455 37.657 40 36 40H29Z" fill="${p.primary}"/><path d="M52.5 34H75.5V40H59.5V44H73V49.5H59.5V54H75.5V60H52.5V34Z" fill="${p.primary}"/><path d="M82 34H89L99 48.5V34H106V60H99L89 45.5V60H82V34Z" fill="${p.primary}"/><path d="M22 68H29V78H39V68H46V94H39V84H29V94H22V68Z" fill="${p.primary}"/><path d="M52.5 68H75.5V74H59.5V78H73V83.5H59.5V88H75.5V94H52.5V68Z" fill="${p.primary}"/><rect x="82" y="68" width="24" height="26" rx="3" fill="${p.core}"/>`;
+        case 'M3': return `<path d="M24 26H104L108 32V40H20V32L24 26Z" fill="${p.primary}"/><rect x="56" y="40" width="16" height="8" rx="1" fill="${p.core}"/><path fill-rule="evenodd" clip-rule="evenodd" d="M26 50H46C53.18 50 59 55.82 59 63C59 69.08 54.826 74.185 49.185 75.605L60 98H48.5L39 76H36V98H26V50ZM36 59V68H44.5C47.261 68 49.5 65.985 49.5 63.5C49.5 61.015 47.261 59 44.5 59H36Z" fill="${p.primary}"/><rect x="68" y="50" width="10" height="48" rx="1.5" fill="${p.primary}"/><rect x="92" y="50" width="10" height="48" rx="1.5" fill="${p.primary}"/><rect x="78" y="69" width="14" height="10" fill="${p.core}"/>`;
+        case 'M5': return `<rect x="24" y="46" width="11" height="46" rx="2.5" fill="${p.primary}"/><rect x="41" y="30" width="11" height="68" rx="2.5" fill="${p.primary}"/><rect x="58.5" y="22" width="11" height="84" rx="2.5" fill="${p.primary}"/><rect x="76" y="30" width="11" height="68" rx="2.5" fill="${p.primary}"/><rect x="93" y="46" width="11" height="46" rx="2.5" fill="${p.primary}"/><rect x="20" y="58.5" width="88" height="11" fill="${p.bg}"/><rect x="24" y="60.5" width="80" height="7" rx="2" fill="${p.core}"/>`;
+        case 'M6': return `<path d="M40 24H88L94 31H34L40 24Z" fill="${p.primary}"/><path d="M24 38H104L108 46H20L24 38Z" fill="${p.primary}"/><rect x="30" y="52" width="68" height="8.5" rx="1.5" fill="${p.primary}"/><rect x="34" y="65" width="14" height="31" rx="1.5" fill="${p.primary}"/><rect x="80" y="65" width="14" height="31" rx="1.5" fill="${p.primary}"/><rect x="54" y="65" width="20" height="20" rx="3" fill="${p.core}"/><rect x="24" y="96" width="80" height="8" rx="1.5" fill="${p.primary}"/>`;
+        case 'M8': return `<path d="M24 85L64 58L104 85V99L64 72L24 99V85Z" fill="${p.primary}" stroke="${p.primary}" stroke-width="1.5" stroke-linejoin="round"/><path d="M31 61L64 38L97 61V74L64 51L31 74V61Z" fill="${p.primary}" stroke="${p.primary}" stroke-width="1.5" stroke-linejoin="round"/><polygon points="64,22 79,34 64,46 49,34" fill="${p.core}" stroke="${p.core}" stroke-width="1.5" stroke-linejoin="round"/>`;
+      }
+    }
+
+    function svgString(id, tone, size = 1024) {
+      const p = PALETTES[tone];
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 128 128" fill="none">\n  <rect width="128" height="128" fill="${p.bg}"/>\n  ${innerSvg(id, p)}\n</svg>`;
+    }
+
+    const params = new URLSearchParams(location.search);
+    let current = LOGOS.some((l) => l.id === params.get('variant')) ? params.get('variant') : '06';
+    let tone = PALETTES[params.get('tone')] ? params.get('tone') : 'dark';
+
+    function render() {
+      const p = PALETTES[tone];
+      const item = LOGOS.find((l) => l.id === current);
+      const markup = svgString(current, tone, 128);
+
+      document.getElementById('nav-logo').innerHTML = svgString('06', 'dark', 28);
+      document.getElementById('ins-id').textContent = item.id;
+      document.getElementById('ins-name').textContent = item.name;
+      document.getElementById('ins-en').textContent = item.en;
+      document.getElementById('ins-desc').textContent = item.desc;
+      document.getElementById('ins-badge').style.display = item.selected ? 'inline-block' : 'none';
+      document.getElementById('code-text').textContent = markup;
+
+      for (const elId of ['ins-hero', 'ins-circle', 'ins-squircle', 'ins-lock1', 'ins-lock2']) {
+        const el = document.getElementById(elId);
+        el.innerHTML = markup;
+        el.classList.toggle('bordered', p.bordered);
+      }
+
+      const sizesEl = document.getElementById('ins-sizes');
+      sizesEl.innerHTML = [40, 28, 20, 16].map((sz) =>
+        `<div class="sz-item"><div class="sz-box${p.bordered ? ' bordered' : ''}" style="width:${sz}px;height:${sz}px">${markup}</div><span class="mono" style="font-size:9px;color:var(--muted)">${sz}</span></div>`
+      ).join('');
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tone === tone);
+      });
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = LOGOS.map((l) => `
+        <button class="tile${l.id === current ? ' active' : ''}" data-id="${l.id}">
+          ${l.selected ? '<span class="tile-flag">当前头像</span>' : ''}
+          <div class="tile-icon${p.bordered ? ' bordered' : ''}">${svgString(l.id, tone, 128)}</div>
+          <div>
+            <div class="tile-name"><span class="mono" style="color:var(--accent);margin-right:5px">${l.id}</span>${l.name}</div>
+            <div class="tile-sub mono">${l.en}</div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.tile').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          current = btn.dataset.id;
+          syncUrl();
+          render();
+        });
+      });
+    }
+
+    function syncUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('variant', current);
+      u.searchParams.set('tone', tone);
+      history.replaceState({}, '', u);
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { tone = btn.dataset.tone; syncUrl(); render(); });
+    });
+
+    document.getElementById('btn-code').addEventListener('click', () => {
+      document.getElementById('code-panel').classList.toggle('open');
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-copy');
+      await navigator.clipboard.writeText(svgString(current, tone, 512));
+      btn.textContent = '已复制 ✓';
+      setTimeout(() => (btn.textContent = '复制 SVG'), 1500);
+    });
+
+    document.getElementById('btn-dl-svg').addEventListener('click', () => {
+      const blob = new Blob([svgString(current, tone, 512)], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `renhetech-${current}-${tone}.svg`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('btn-dl-png').addEventListener('click', () => {
+      const svg = svgString(current, tone, 1024);
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024; canvas.height = 1024;
+        canvas.getContext('2d').drawImage(img, 0, 0, 1024, 1024);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `renhetech-${current}-${tone}-1024.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const idx = LOGOS.findIndex((l) => l.id === current);
+      if (e.key === 'ArrowLeft') { current = LOGOS[(idx - 1 + LOGOS.length) % LOGOS.length].id; syncUrl(); render(); }
+      if (e.key === 'ArrowRight') { current = LOGOS[(idx + 1) % LOGOS.length].id; syncUrl(); render(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
