@@ -1,7 +1,35 @@
 {
-  "updatedAt": "2026-12-30T08:46:41.159Z",
+  "updatedAt": "2026-12-30T16:38:18.485Z",
   "source": "github-actions-snapshot",
   "repos": [
+    {
+      "id": 1517906158,
+      "name": "conveyor-mini",
+      "description": "发条工坊 · Conveyor Mini — Braun industrial drafting × Swiss horology conveyor-belt automation puzzle (Web/PWA)",
+      "htmlUrl": "https://github.com/renhetech/conveyor-mini",
+      "homepage": "https://renhetech.github.io/conveyor-mini/",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-30T13:59:39Z"
+    },
+    {
+      "id": 1517927069,
+      "name": "renhe-im",
+      "description": "Lightweight MIT-licensed self-hosted instant messenger (single-binary Rust + SQLite + Svelte 5 PWA)",
+      "htmlUrl": "https://github.com/renhetech/renhe-im",
+      "homepage": null,
+      "language": "Rust",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-30T11:11:12Z"
+    },
     {
       "id": 1516783437,
       "name": "brand-gallery",
@@ -72,44 +100,6 @@
       "openIssues": 0,
       "license": null,
       "pushedAt": "2026-12-29T12:31:47Z"
-    },
-    {
-      "id": 1516587433,
-      "name": "edge-portal-kit",
-      "description": "Minimal static-first corporate portal foundation designed for dual GitHub Pages and Cloudflare Pages delivery.",
-      "htmlUrl": "https://github.com/renhetech/edge-portal-kit",
-      "homepage": null,
-      "language": null,
-      "topics": [
-        "cloudflare-pages",
-        "github-pages",
-        "static-site",
-        "web"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T12:31:33Z"
-    },
-    {
-      "id": 1516587149,
-      "name": "renhe-cli",
-      "description": "Composable command-line toolkit for project diagnostics, structured validation, and reproducible release workflows.",
-      "htmlUrl": "https://github.com/renhetech/renhe-cli",
-      "homepage": null,
-      "language": null,
-      "topics": [
-        "automation",
-        "cli",
-        "developer-tools",
-        "tooling"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T12:31:19Z"
     }
   ]
 }
