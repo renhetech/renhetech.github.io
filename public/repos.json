@@ -1,11 +1,39 @@
 {
-  "updatedAt": "2026-12-31T08:46:04.870Z",
+  "updatedAt": "2026-12-31T13:35:27.879Z",
   "source": "github-actions-snapshot",
   "repos": [
     {
+      "id": 1519462142,
+      "name": "color-aesthetics-14",
+      "description": "7 大主色相 × 2 条美学路线 = 14 套顶级配色方案（28 组 WCAG 2.1 AA 验证浅/深色板），附零构建交互式原型",
+      "htmlUrl": "https://github.com/renhetech/color-aesthetics-14",
+      "homepage": "https://renhetech.github.io/color-aesthetics-14/",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-31T12:44:12Z"
+    },
+    {
+      "id": 1519435149,
+      "name": "renhe-fit",
+      "description": "只留训练，不留噪音。韧核科技出品的纯本地离线 Android 健身训练记录应用（1.26 MB · 零联网权限 · Kotlin + Jetpack Compose + Room · MIT）",
+      "htmlUrl": "https://github.com/renhetech/renhe-fit",
+      "homepage": null,
+      "language": "Kotlin",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-31T12:17:38Z"
+    },
+    {
       "id": 1517906158,
       "name": "conveyor-mini",
-      "description": "发条工坊 · Conveyor Mini — Braun industrial drafting × Swiss horology conveyor-belt automation puzzle (Web/PWA)",
+      "description": "发条工坊 — 博朗工业制图 × 瑞士钟表美学的传送带自动化解谜游戏（Web / PWA）",
       "htmlUrl": "https://github.com/renhetech/conveyor-mini",
       "homepage": "https://renhetech.github.io/conveyor-mini/",
       "language": "TypeScript",
@@ -19,7 +47,7 @@
     {
       "id": 1517927069,
       "name": "renhe-im",
-      "description": "Lightweight MIT-licensed self-hosted instant messenger (single-binary Rust + SQLite + Svelte 5 PWA)",
+      "description": "轻量级开源自托管即时通讯应用（MIT · 单二进制 Rust + SQLite + Svelte 5 PWA）",
       "htmlUrl": "https://github.com/renhetech/renhe-im",
       "homepage": null,
       "language": "Rust",
@@ -33,7 +61,7 @@
     {
       "id": 1516783437,
       "name": "brand-gallery",
-      "description": "RenheTech official brand mark assets and promoted logo gallery (pure SVG)",
+      "description": "韧核科技官方品牌标识资产与精选 Logo 展示库（纯 SVG）",
       "htmlUrl": "https://github.com/renhetech/brand-gallery",
       "homepage": null,
       "language": "HTML",
@@ -47,7 +75,7 @@
     {
       "id": 1516588231,
       "name": "release-notes-kit",
-      "description": "Concise tooling and GitHub Action helper that turns structured commits into crisp bilingual release notes.",
+      "description": "简洁的发布工具与 GitHub Actions 助手，将结构化提交自动整理为清晰的中英双语更新日志",
       "htmlUrl": "https://github.com/renhetech/release-notes-kit",
       "homepage": null,
       "language": null,
@@ -62,44 +90,6 @@
       "openIssues": 0,
       "license": null,
       "pushedAt": "2026-12-29T12:32:13Z"
-    },
-    {
-      "id": 1516587978,
-      "name": "env-doctor",
-      "description": "Zero-dependency developer environment checker reporting runtime versions, PATH conflicts, and network misconfigurations.",
-      "htmlUrl": "https://github.com/renhetech/env-doctor",
-      "homepage": null,
-      "language": null,
-      "topics": [
-        "cli",
-        "cross-platform",
-        "dev-env",
-        "diagnostics"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T12:32:00Z"
-    },
-    {
-      "id": 1516587701,
-      "name": "note-core",
-      "description": "Compact offline Markdown engine and incremental search core for native desktop and mobile applications.",
-      "htmlUrl": "https://github.com/renhetech/note-core",
-      "homepage": null,
-      "language": null,
-      "topics": [
-        "markdown",
-        "native",
-        "offline-first",
-        "search"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T12:31:47Z"
     }
   ]
 }
