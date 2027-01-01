@@ -1,7 +1,35 @@
 {
-  "updatedAt": "2026-12-31T16:40:31.630Z",
+  "updatedAt": "2027-01-01T00:42:23.695Z",
   "source": "github-actions-snapshot",
   "repos": [
+    {
+      "id": 1519750054,
+      "name": "rh-media-save",
+      "description": "Local-only MV3 Chromium extension for saving logged-in non-DRM Bilibili and Douyin videos via client-side MP4 remuxing (zero YouTube, zero DRM bypass).",
+      "htmlUrl": "https://github.com/renhetech/rh-media-save",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-31T19:23:13Z"
+    },
+    {
+      "id": 1519831554,
+      "name": "rh-media-save-lab",
+      "description": "Experimental non-release MV3 extension lab for Bilibili, Douyin, TikTok, YouTube (via local yt-dlp Native Messaging companion), and universal non-DRM media sniffing.",
+      "htmlUrl": "https://github.com/renhetech/rh-media-save-lab",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "pushedAt": "2026-12-31T19:13:32Z"
+    },
     {
       "id": 1519462142,
       "name": "color-aesthetics-14",
@@ -57,39 +85,6 @@
       "openIssues": 0,
       "license": "MIT",
       "pushedAt": "2026-12-30T11:11:12Z"
-    },
-    {
-      "id": 1516783437,
-      "name": "brand-gallery",
-      "description": "韧核科技官方品牌标识资产与精选 Logo 展示库（纯 SVG）",
-      "htmlUrl": "https://github.com/renhetech/brand-gallery",
-      "homepage": null,
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T15:24:56Z"
-    },
-    {
-      "id": 1516588231,
-      "name": "release-notes-kit",
-      "description": "简洁的发布工具与 GitHub Actions 助手，将结构化提交自动整理为清晰的中英双语更新日志",
-      "htmlUrl": "https://github.com/renhetech/release-notes-kit",
-      "homepage": null,
-      "language": null,
-      "topics": [
-        "automation",
-        "changelog",
-        "github-actions",
-        "i18n"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "pushedAt": "2026-12-29T12:32:13Z"
     }
   ]
 }
